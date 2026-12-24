@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Tomáš jede do ordinace</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikona-180.png"><link rel="icon" href="ikona-192.png"><meta name="theme-color" content="#2f86d6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tomáš jede"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex,nofollow"><style>@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(baloo-2-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(baloo-2-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}</style>
+<style>
+:root{color-scheme:light;--i:#17233a;--y:#ffd23f;--r:#e5383b;--g:#3fb950;--b:#2f6fb5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fcbf0;color:var(--i);font:600 16px/1.3 "Baloo 2",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+.ob{color:#fff;-webkit-text-stroke:8px var(--i);paint-order:stroke fill;font-weight:800;line-height:.95}
+button{font:inherit;font-weight:800;color:var(--i);background:#fff;border:4px solid var(--i);border-radius:16px;min-height:48px;padding:6px 18px;cursor:pointer;box-shadow:0 4px 0 var(--i);touch-action:manipulation}
+button:active{transform:translateY(4px);box-shadow:none}button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.zl{background:var(--y)}
+#uvod h1{position:fixed;left:22px;top:16px;margin:0;font-size:clamp(34px,6.6vw,68px);max-width:min(8.5em,calc(100vw - 100px))}
+#gar{position:fixed;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px}
+#gar .rd{display:flex;align-items:center;gap:12px}
+#karta{background:#fff;border:4px solid var(--i);border-radius:20px;padding:8px 20px 10px;width:min(330px,calc(100vw - 160px));text-align:center;box-shadow:0 5px 0 var(--i)}
+#pop{pointer-events:none}#karta b{font-size:25px;font-weight:800;line-height:1.1;display:block}#karta p{margin:0 0 6px;font-size:14.5px;line-height:1.25;min-height:2.5em;display:grid;place-items:center}
+.st{display:grid;grid-template-columns:auto 1fr;gap:2px 9px;font-size:13px;text-align:left;align-items:center}.st i{display:block;height:9px;border-radius:5px;background:#dfe5ec;overflow:hidden}.st i u{display:block;height:100%;background:var(--b);border-radius:5px}
+.sip{width:58px;height:58px;font-size:26px;padding:0;border-radius:50%}
+#hraj{font-size:26px;padding:4px 46px 0;min-height:60px}
+#zvuk{position:fixed;right:16px;top:16px;width:52px;padding:0}#zvuk svg,#pauza svg{display:block;margin:auto}
+.panel{position:fixed;inset:0;display:grid;place-items:center;background:rgba(15,25,50,.45);overflow:auto;padding:14px;touch-action:pan-y}
+.box{background:#fff;border:5px solid var(--i);border-radius:26px;padding:18px 20px 20px;box-shadow:0 7px 0 var(--i);width:min(960px,100%)}
+.box>div:first-child{margin-bottom:14px}.box h2{margin:0 0 12px;font-weight:800;font-size:30px;line-height:1}
+#mapy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mapa{border:4px solid var(--i);border-radius:18px;overflow:hidden;color:#fff}.mapa header{padding:12px 14px 34px;text-shadow:0 2px 0 rgba(0,0,0,.35)}.mapa header b{font-size:23px;display:block;line-height:1.1}
+.mapa ol{list-style:none;margin:0;padding:8px;display:grid;gap:6px;background:rgba(12,20,40,.34)}
+.mapa button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:2px 12px;border-width:3px;box-shadow:0 3px 0 var(--i);font-size:16px;text-align:left}
+.hv{display:inline-flex;gap:1px;flex:none}.hv svg{width:19px;height:19px;fill:#d5dbe3;stroke:var(--i);stroke-width:2}.hv svg.on{fill:var(--y)}
+#hud{position:fixed;inset:0;pointer-events:none}#hud>*{position:absolute}
+#bat{left:max(16px,env(safe-area-inset-left));top:16px;width:150px;height:42px;border:4px solid var(--i);border-radius:12px;background:#fff;padding:3px}#bat::after{content:"";position:absolute;right:-11px;top:10px;width:7px;height:14px;background:var(--i);border-radius:0 4px 4px 0}#bat i{display:block;height:100%;border-radius:5px;background:var(--g)}#bat b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800}
+#bat.lo{animation:t .4s infinite alternate}@keyframes t{to{transform:scale(1.07)}}
+#dr{left:200px;right:310px;top:32px;height:12px;border:3px solid var(--i);border-radius:8px;background:rgba(255,255,255,.75)}#dr i{display:block;height:100%;background:var(--y);border-radius:5px}#dr img{position:absolute;top:-17px;width:32px;margin-left:-16px}#dr::after{content:"";position:absolute;right:-9px;top:-9px;width:16px;height:22px;border-radius:4px;border:3px solid var(--i);background:repeating-conic-gradient(#fff 0 25%,var(--i) 0 50%) 0/8px 8px}
+#sk{right:calc(max(16px,env(safe-area-inset-right)) + 66px);top:15px;font-size:30px;text-align:right}#sk small{display:block;font-size:17px;-webkit-text-stroke-width:6px}
+#hc{right:calc(max(16px,env(safe-area-inset-right)) + 200px);top:22px}#hc svg{width:24px;height:24px}#sk{font-variant-numeric:tabular-nums}#zat{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}#zat.on{animation:z .35s}@keyframes z{from{opacity:.9}}#hraj:disabled{background:#cfd5dc;font-size:19px}#pauza{right:max(16px,env(safe-area-inset-right));top:16px;width:52px;padding:0;pointer-events:auto}
+#pop{left:0;right:0;top:19%;text-align:center;font-size:clamp(32px,6.6vw,70px);color:var(--y);opacity:0}#pop.on{animation:p 1.5s both}
+@keyframes p{0%{opacity:0;transform:scale(.3) rotate(-8deg)}14%{opacity:1;transform:scale(1.14) rotate(-3deg)}24%,75%{opacity:1;transform:rotate(-3deg)}100%{opacity:0;transform:translateY(-30px) rotate(-3deg)}}
+.ped{pointer-events:auto;bottom:max(18px,env(safe-area-inset-bottom));width:112px;height:104px;touch-action:none;-webkit-touch-callout:none;opacity:.93;border:5px solid var(--i);border-radius:20px;background:linear-gradient(#d6dbe1,#9aa3ad);box-shadow:0 6px 0 var(--i);font-weight:800;font-size:15px;display:grid;place-items:end center;padding-bottom:5px;color:var(--i)}
+.ped em{font-style:normal;line-height:1}.ped svg{position:absolute;left:50%;top:9px;width:62px;margin-left:-31px;fill:var(--i)}.ped svg.v{fill:none;stroke:var(--i);stroke-width:6;stroke-linecap:round}.ped svg.v .p{fill:var(--i);stroke:none}.ped .v{display:none}.vzduch .ped .v{display:block}.vzduch .ped .z{display:none}.vzduch #pb,.vzduch #pp{background:var(--y)}#pp{background:#7bd88a}#pb{background:#ff9a94}.ped.on{transform:translateY(6px) perspective(200px) rotateX(-10deg);box-shadow:none}
+#pb{left:max(16px,env(safe-area-inset-left))}#pp{right:max(16px,env(safe-area-inset-right))}#pa{right:calc(max(16px,env(safe-area-inset-right)) + 124px);width:88px;height:88px;font-size:14px;border-radius:50%;background:conic-gradient(var(--y) var(--p,100%),#fff 0);place-items:center;padding:0;text-align:center;line-height:1}#pa::before{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}#pa span{position:relative}#pa svg{position:static;display:block;width:34px;margin:0 auto 1px;fill:#f0a800;stroke:var(--i);stroke-width:1.6;stroke-linejoin:round}.vzduch #pa .z{display:block}
+#var{position:absolute;right:16px;top:27%;display:flex;align-items:center;gap:9px;background:#ffc91f;color:#1b1d21;border:4px solid #1b1d21;border-radius:14px;padding:6px 14px 6px 9px;font:800 clamp(15px,2vw,22px)/1.02 "Baloo 2",sans-serif;opacity:0;transform:translateX(130%);transition:transform .18s,opacity .18s;pointer-events:none;z-index:5}#var.on{opacity:1;transform:none}#var.bl{background:#ff5247;color:#fff}#var b{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:#1b1d21;color:#ffc91f;font-size:1.05em}#var i{display:block;font-style:normal;font-size:.86em}
+#nap{left:0;right:0;bottom:22%;text-align:center;font-size:clamp(17px,2.4vw,23px);-webkit-text-stroke-width:6px;transition:opacity .4s;padding:0 16px;line-height:1.15}
+body:not(.dotyk) .ped{display:none}.dotyk #en{display:none}
+#en{left:16px;top:66px;width:150px;height:24px;border:3px solid var(--i);border-radius:9px;background:#fff;overflow:hidden}#en i{display:block;height:100%;background:var(--y)}#en b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;line-height:1}
+#vys .box{width:min(480px,100%);text-align:center}#vys .hv svg{width:62px;height:62px}#vys dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;text-align:left;margin:10px 0 16px;font-size:18px}#vys dd{margin:0;font-weight:800;text-align:right}#vys .tl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#nac{position:fixed;inset:0;display:grid;place-items:center;background:#2f6fb5;font-size:34px;z-index:9;transition:opacity .35s}
+@media(max-width:700px){#mapy{grid-template-columns:1fr}.mapa header{padding-bottom:12px}.box{padding:14px}#dr{left:16px;right:16px;top:82px}#nap{bottom:26%}#sk{font-size:25px}#bat{width:122px}#hc{right:16px;top:102px}}
+@media(max-height:520px) and (orientation:landscape){#gar{flex-direction:row;justify-content:center;align-items:flex-end}#karta p{display:none}#karta{padding:4px 16px 8px}.ped{height:96px}#pa{height:84px;width:84px}#uvod h1{font-size:36px}}
+@media(prefers-reduced-motion:reduce){#bat.lo{animation:none}}
+#var{margin-right:env(safe-area-inset-right)}#bat,#sk,#pauza,#zvuk{margin-top:env(safe-area-inset-top)}#uvod h1,#dr{margin-top:env(safe-area-inset-top)}#uvod h1{margin-left:env(safe-area-inset-left)}#zvuk{margin-right:env(safe-area-inset-right)}
+#plocha{position:fixed;right:calc(78px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top));display:none}body.dotyk.web #plocha{display:block}#navod ol{text-align:left;font-size:18px;padding-left:24px;margin:0 0 16px}#navod li{margin:6px 0}@media(max-width:700px) and (orientation:portrait){#plocha{right:14px;top:calc(80px + env(safe-area-inset-top))}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="uvod"><h1 class="ob">Tomáš jede do ordinace</h1>
+ <button id="zvuk" aria-label="Zvuk"><svg width="26" height="26" viewBox="0 0 24 24" fill="#17233a"><path d="M3 9v6h4l6 5V4L7 9z"/><path id="vlny" d="M16 8q3 4 0 8M18.500 5q5 7 0 14" fill="none" stroke="#17233a" stroke-width="2.400" stroke-linecap="round"/></svg></button>
+ <button id="plocha">Dát na plochu</button><div id="gar"><div class="rd"><button class="sip" id="al" aria-label="Předchozí auto">◀</button><div id="karta"><b></b><p></p><div class="st"></div></div><button class="sip" id="ap" aria-label="Další auto">▶</button></div><button id="hraj" class="zl">Hrát</button></div></div>
+<div id="zat"></div>
+<div id="vyber" class="panel" hidden><div class="box"><div style="display:flex;justify-content:space-between;align-items:start"><h2>Kam jedeme?</h2><button id="zpet">Garáž</button></div><div id="mapy"></div></div></div>
+<div id="hud" hidden><div id="bat"><i></i><b></b></div><div id="en"><b></b><i></i></div><div id="dr"><i></i><img src="smile.webp" alt=""></div><div id="hc"></div><div id="sk" class="ob"><span>0</span><small></small></div><button id="pauza" aria-label="Pauza"><svg width="22" height="22" viewBox="0 0 22 22" fill="#17233a"><rect x="3" y="2" width="6" height="18" rx="2"/><rect x="13" y="2" width="6" height="18" rx="2"/></svg></button>
+ <div id="pop" class="ob" role="status"></div><div id="nap" class="ob"></div><div id="var" aria-live="off"></div>
+ <button id="pb" class="ped" aria-label="Brzda, ve vzduchu frontflip"><svg class="z" viewBox="0 0 48 48"><path d="M27 10 11 24l16 14v-9h11V19H27z"/></svg><svg class="v" viewBox="0 0 48 48"><path d="M10 27a14 14 0 1 1 6 10" /><path class="p" d="M41 21 35 34 26 23z" /></svg><em class="z">Brzda</em><em class="v">Frontflip</em></button><button id="pa" class="ped"><span></span></button><button id="pp" class="ped" aria-label="Plyn, ve vzduchu backflip"><svg class="z" viewBox="0 0 48 48"><path d="M21 10l16 14-16 14v-9H10V19h11z"/></svg><svg class="v" viewBox="0 0 48 48"><path d="M38 27a14 14 0 1 0-6 10" /><path class="p" d="M7 21l6 13 9-11z" /></svg><em class="z">Plyn</em><em class="v">Backflip</em></button></div>
+<div id="vys" class="panel" hidden><div class="box"></div></div>
+<div id="navod" class="panel" hidden><div class="box" style="width:min(460px,100%);text-align:center"><h2>Ikonka na plochu</h2><ol></ol><button class="zl">Rozumím</button></div></div>
+<div id="nac" class="ob">Startuju…</div>
+<script src="three.min.js"></script>
+<script src="auta.js"></script><script src="svet.js"></script><script src="prekazky.js"></script><script src="hra.js"></script><script src="plocha.js"></script>
+</body></html>
